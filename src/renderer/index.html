@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Legend Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="panel" class="panel">
+    <div class="bar">
+      <svg class="glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="text" dir="auto" autocomplete="off" spellcheck="false"
+             placeholder="ابحث عن برنامج، ملف، أو مشروع…" aria-label="بحث" aria-controls="list" aria-autocomplete="list">
+    </div>
+    <div id="section" class="section" hidden></div>
+    <ul id="list" class="list" role="listbox" aria-label="النتائج"></ul>
+    <div id="empty" class="empty" hidden></div>
+    <footer class="foot">
+      <span id="status" class="status"></span>
+      <span class="keys"><kbd>Enter</kbd> فتح <kbd>Shift</kbd>+<kbd>Enter</kbd> المجلد <kbd>Esc</kbd> إغلاق</span>
+    </footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
