@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build Setup + Portable
+        run: npx electron-builder --win --x64 --publish never
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Legend Launcher ${{ github.ref_name }}
+          body: |
+            شريط بحث بـ Alt+Space للبرامج والملفات ومشاريع Legend Code.
+
+            - **Legend-Launcher-Setup**: مثبّت، يضيف البرنامج لقائمة ابدأ.
+            - **Legend-Launcher-Portable**: بدون تثبيت، تشغّله على طول.
+
+            الملفات غير موقّعة، فأول مرة بيطلع تحذير SmartScreen: اضغط More info ثم Run anyway.
+          files: |
+            dist/Legend-Launcher-Setup-*.exe
+            dist/Legend-Launcher-Portable-*.exe
+      - name: Keep build as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: legend-launcher-windows
+          path: dist/*.exe
